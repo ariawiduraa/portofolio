@@ -160,7 +160,7 @@ window.PORTFOLIO_DATA = {
                 'Project/Project Natal/assets/px/ending-lg.png',
                 'Project/Project Natal/assets/px/postcard-1.png'
             ],
-            liveUrl: 'https://procect-natal-aria.vercel.app/',
+            liveUrl: 'https://aria-christmas-parcel.vercel.app/',
             repoUrl: 'https://github.com/ariawiduraa/fun-natal'
         },
         {
