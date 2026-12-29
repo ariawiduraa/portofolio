@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Made Aria Widura — Information Systems student working in AI & Machine Learning, Cybersecurity, Full-Stack Web, Mobile, and 3D Interactive Software.">
+    <meta name="theme-color" content="#06070b">
+    <title>Made Aria Widura — Portfolio</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090c14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23f8fafc'%3EMA%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        (function () {
+            document.documentElement.classList.add('js-ready');
+            try {
+                var saved = localStorage.getItem('aria-portfolio-theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- Dynamic Background Layers -->
+    <div class="ambient-bg" aria-hidden="true">
+        <canvas id="bg-canvas"></canvas>
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Custom Interactive Cursor (desktop pointer: fine) -->
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+    <!-- Floating Glass Header -->
+    <header class="site-header" id="site-header">
+        <div class="wrap header-inner">
+            <a href="#home" class="brand" aria-label="Made Aria Widura — Home">
+                <span class="brand-mark" aria-hidden="true">MA</span>
+                <span class="brand-text">
+                    <span class="brand-name">Aria Widura</span>
+                    <span class="brand-sub">Portfolio ’26</span>
+                </span>
+            </a>
+
+            <nav class="nav-shell" aria-label="Primary">
+                <ul class="nav" id="nav-menu">
+                    <li class="nav-indicator" id="nav-indicator" aria-hidden="true"></li>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#work" class="nav-link">Work</a></li>
+                    <li><a href="#certificates" class="nav-link">Certificates</a></li>
+                    <li><a href="#journey" class="nav-link">Journey</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li class="nav-mobile-cv"><button type="button" class="btn btn-primary btn-sm btn-full" id="open-cv-mobile">View Resume / CV</button></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Toggle Light / Dark theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="btn btn-glass btn-sm magnetic" id="open-cv-nav">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <span>Resume</span>
+                </button>
+
+                <button type="button" class="menu-toggle" id="hamburger" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+                    <span class="menu-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="status-pill reveal-hero" style="--delay: 0ms">
+                            <span class="pulse-dot" aria-hidden="true"></span>
+                            <span>Available for collaborations &amp; internships</span>
+                            <span class="pill-sep" aria-hidden="true">·</span>
+                            <span class="mono-dim">Bali, ID</span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            <span class="line-mask"><span class="line-inner reveal-hero" style="--delay: 80ms">Made Aria</span></span>
+                            <span class="line-mask"><span class="line-inner gradient-text reveal-hero" style="--delay: 170ms">Widura.</span></span>
+                        </h1>
+
+                        <div class="role-bar reveal-hero" style="--delay: 250ms">
+                            <span class="role-prompt" aria-hidden="true">~/focus $</span>
+                            <span class="role-text" id="fact-focus">AI &amp; Machine Learning</span>
+                            <span class="role-caret" aria-hidden="true"></span>
+                        </div>
+
+                        <p class="hero-lede reveal-hero" style="--delay: 320ms">
+                            Information Systems student at <strong>Universitas Pendidikan Ganesha</strong>, engineering modern software where <em>machine learning</em>, <em>cybersecurity</em>, and expressive <em>interactive design</em> converge.
+                        </p>
+
+                        <div class="hero-actions reveal-hero" style="--delay: 390ms">
+                            <a href="#work" class="btn btn-primary magnetic">
+                                <span>Explore Selected Work</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                            <button type="button" class="btn btn-glass magnetic" id="open-cv-hero">
+                                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                </svg>
+                                <span>Read CV</span>
+                            </button>
+                            <div class="hero-quick-socials">
+                                <a href="https://github.com/ariawiduraa" target="_blank" rel="noopener noreferrer" class="icon-btn magnetic" aria-label="GitHub profile" title="GitHub">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+                                    </svg>
+                                </a>
+                                <a href="https://linkedin.com/in/ariawidura" target="_blank" rel="noopener noreferrer" class="icon-btn magnetic" aria-label="LinkedIn profile" title="LinkedIn">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                                    </svg>
+                                </a>
+                                <button type="button" class="icon-btn magnetic copy-btn" data-copy="madeariawidura23@gmail.com" aria-label="Copy email address" title="Copy email">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hero-metrics reveal-hero" style="--delay: 460ms">
+                            <div class="metric-pod spotlight-card">
+                                <span class="metric-val"><span id="count-projects" data-count>12</span><span class="metric-plus">+</span></span>
+                                <span class="metric-label">Projects Shipped</span>
+                            </div>
+                            <div class="metric-pod spotlight-card">
+                                <span class="metric-val"><span id="count-certs" data-count>25</span><span class="metric-plus">+</span></span>
+                                <span class="metric-label">Credentials</span>
+                            </div>
+                            <div class="metric-pod spotlight-card">
+                                <span class="metric-val"><span data-count>4</span><span class="metric-plus">+</span></span>
+                                <span class="metric-label">Major Awards</span>
+                            </div>
+                            <div class="metric-pod spotlight-card">
+                                <span class="metric-val metric-clock" id="bali-clock">--:--:--</span>
+                                <span class="metric-label">Bali Time (WITA)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual reveal-hero" style="--delay: 200ms">
+                        <div class="portrait-orbit" aria-hidden="true"></div>
+                        <div class="portrait-stage tilt-card" data-tilt-max="9">
+                            <div class="portrait-border" aria-hidden="true"></div>
+                            <figure class="portrait-frame">
+                                <img src="foto.jpg" alt="Portrait of Made Aria Widura in Bali" width="480" height="600">
+                                <div class="portrait-vignette" aria-hidden="true"></div>
+                                <div class="portrait-sheen" aria-hidden="true"></div>
+                                <figcaption class="portrait-caption">
+                                    <span class="caption-name">Made Aria Widura</span>
+                                    <span class="caption-meta">S1 Information Systems · Undiksha</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infinite Tech Stack Marquee -->
+            <div class="marquee-wrap" aria-label="Core technologies">
+                <div class="marquee-track">
+                    <div class="marquee-group">
+                        <span class="tech-chip"><i class="dot cyan"></i>Python</span>
+                        <span class="tech-chip"><i class="dot indigo"></i>Scikit-Learn</span>
+                        <span class="tech-chip"><i class="dot emerald"></i>Gemini AI</span>
+                        <span class="tech-chip"><i class="dot cyan"></i>Laravel</span>
+                        <span class="tech-chip"><i class="dot indigo"></i>React</span>
+                        <span class="tech-chip"><i class="dot amber"></i>Three.js</span>
+                        <span class="tech-chip"><i class="dot cyan"></i>Flutter</span>
+                        <span class="tech-chip"><i class="dot emerald"></i>Kotlin &amp; Compose</span>
+                        <span class="tech-chip"><i class="dot indigo"></i>Docker</span>
+                        <span class="tech-chip"><i class="dot emerald"></i>Linux &amp; Bash</span>
+                        <span class="tech-chip"><i class="dot amber"></i>Trivy &amp; Nmap</span>
+                        <span class="tech-chip"><i class="dot cyan"></i>PostgreSQL</span>
+                        <span class="tech-chip"><i class="dot indigo"></i>Supabase</span>
+                        <span class="tech-chip"><i class="dot emerald"></i>Streamlit</span>
+                    </div>
+                    <div class="marquee-group" aria-hidden="true">
+                        <span class="tech-chip"><i class="dot cyan"></i>Python</span>
+                        <span class="tech-chip"><i class="dot indigo"></i>Scikit-Learn</span>
+                        <span class="tech-chip"><i class="dot emerald"></i>Gemini AI</span>
+                        <span class="tech-chip"><i class="dot cyan"></i>Laravel</span>
+                        <span class="tech-chip"><i class="dot indigo"></i>React</span>
+                        <span class="tech-chip"><i class="dot amber"></i>Three.js</span>
+                        <span class="tech-chip"><i class="dot cyan"></i>Flutter</span>
+                        <span class="tech-chip"><i class="dot emerald"></i>Kotlin &amp; Compose</span>
+                        <span class="tech-chip"><i class="dot indigo"></i>Docker</span>
+                        <span class="tech-chip"><i class="dot emerald"></i>Linux &amp; Bash</span>
+                        <span class="tech-chip"><i class="dot amber"></i>Trivy &amp; Nmap</span>
+                        <span class="tech-chip"><i class="dot cyan"></i>PostgreSQL</span>
+                        <span class="tech-chip"><i class="dot indigo"></i>Supabase</span>
+                        <span class="tech-chip"><i class="dot emerald"></i>Streamlit</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION (BENTO GRID) -->
+        <section id="about" class="section">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <span class="section-tag">01 // ABOUT</span>
+                    <h2 class="section-title">Where models, systems &amp; interfaces <span class="gradient-text">click together.</span></h2>
+                </header>
+
+                <div class="bento-grid">
+                    <!-- Bio Story Card -->
+                    <article class="bento-card bento-bio spotlight-card reveal">
+                        <div class="card-kicker">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"></path>
+                            </svg>
+                            <span>Philosophy</span>
+                        </div>
+                        <p class="bio-lead">I like projects where a model, a database, and a screen all have to agree with each other.</p>
+                        <p class="bio-copy">My work ranges from training machine learning models and automating Docker penetration tests to shipping full-stack web applications, 3D virtual tours, and native Android and Flutter apps.</p>
+                        <p class="bio-copy">Outside code I coordinate my class cohort, help run the international relations student unit at Undiksha, and compete in national and international innovation events.</p>
+                        <div class="bento-actions">
+                            <a href="cv.pdf" download="CV_Made_Aria_Widura.pdf" class="btn btn-primary btn-sm magnetic">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>Download CV</span>
+                            </a>
+                            <button type="button" class="btn btn-glass btn-sm" id="open-cv-about">Preview CV</button>
+                        </div>
+                    </article>
+
+                    <!-- Interactive Developer Identity Window -->
+                    <aside class="bento-card bento-code spotlight-card reveal">
+                        <div class="code-window-bar">
+                            <div class="window-dots" aria-hidden="true">
+                                <span class="wd red"></span>
+                                <span class="wd yellow"></span>
+                                <span class="wd green"></span>
+                            </div>
+                            <div class="code-tabs" role="tablist" aria-label="Profile snippet tabs">
+                                <button type="button" class="code-tab active" role="tab" aria-selected="true" data-snippet="profile">aria.json</button>
+                                <button type="button" class="code-tab" role="tab" aria-selected="false" data-snippet="stack">focus.sh</button>
+                            </div>
+                        </div>
+                        <pre class="code-body" id="code-snippet-view"><code><span class="tk-p">{</span>
+  <span class="tk-k">"name"</span><span class="tk-p">:</span> <span class="tk-s">"Made Aria Widura"</span><span class="tk-p">,</span>
+  <span class="tk-k">"campus"</span><span class="tk-p">:</span> <span class="tk-s">"Undiksha — Bali"</span><span class="tk-p">,</span>
+  <span class="tk-k">"degree"</span><span class="tk-p">:</span> <span class="tk-s">"S1 Information Systems"</span><span class="tk-p">,</span>
+  <span class="tk-k">"domains"</span><span class="tk-p">: [</span>
+    <span class="tk-s">"Machine Learning"</span><span class="tk-p">,</span>
+    <span class="tk-s">"Cybersecurity"</span><span class="tk-p">,</span>
+    <span class="tk-s">"Full-Stack &amp; Mobile"</span>
+  <span class="tk-p">],</span>
+  <span class="tk-k">"openToWork"</span><span class="tk-p">:</span> <span class="tk-b">true</span>
+<span class="tk-p">}</span></code></pre>
+                    </aside>
+
+                    <!-- Recognition & Awards Card -->
+                    <article class="bento-card bento-awards spotlight-card reveal">
+                        <div class="card-kicker">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                                <path d="M4 22h16"></path>
+                                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                            </svg>
+                            <span>Recognition &amp; Honors</span>
+                        </div>
+                        <ul class="awards-list">
+                            <li class="award-item">
+                                <span class="award-pill gold">Finalist</span>
+                                <div>
+                                    <strong>4th International Student Competition</strong>
+                                    <span>Chiang Mai University, Thailand · 2026</span>
+                                </div>
+                            </li>
+                            <li class="award-item">
+                                <span class="award-pill cyan">2nd Place</span>
+                                <div>
+                                    <strong>Hackathon Bagus#3 Machine Learning</strong>
+                                    <span>Kelas Bagus · 2025</span>
+                                </div>
+                            </li>
+                            <li class="award-item">
+                                <span class="award-pill amber">Bronze</span>
+                                <div>
+                                    <strong>National Business Plan Competition</strong>
+                                    <span>Universitas Brawijaya · 2026</span>
+                                </div>
+                            </li>
+                            <li class="award-item">
+                                <span class="award-pill indigo">3rd Place</span>
+                                <div>
+                                    <strong>PRESMAN National Student Poster</strong>
+                                    <span>BEM FHIS Undiksha · 2026</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Skills Matrix Card (Smooth Continuous Moving Marquee Rows) -->
+                    <article class="bento-card bento-skills spotlight-card reveal">
+                        <div class="card-kicker">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                            <span>Technical &amp; Soft Skills</span>
+                        </div>
+                        <div class="skill-marquees">
+                            <div class="skill-lane">
+                                <span class="skill-lane-label">Data &amp; AI</span>
+                                <div class="skill-marquee">
+                                    <div class="skill-track dir-left" style="--speed: 24s">
+                                        <div class="skill-row">
+                                            <span class="skill-pill cyan">Python</span>
+                                            <span class="skill-pill cyan">SQL</span>
+                                            <span class="skill-pill cyan">Excel</span>
+                                            <span class="skill-pill cyan">Pandas</span>
+                                            <span class="skill-pill cyan">NumPy</span>
+                                            <span class="skill-pill cyan">Scikit-Learn</span>
+                                            <span class="skill-pill cyan">Streamlit</span>
+                                            <span class="skill-pill cyan">Gemini API</span>
+                                            <span class="skill-pill cyan">ML Kit</span>
+                                        </div>
+                                        <div class="skill-row" aria-hidden="true">
+                                            <span class="skill-pill cyan">Python</span>
+                                            <span class="skill-pill cyan">SQL</span>
+                                            <span class="skill-pill cyan">Excel</span>
+                                            <span class="skill-pill cyan">Pandas</span>
+                                            <span class="skill-pill cyan">NumPy</span>
+                                            <span class="skill-pill cyan">Scikit-Learn</span>
+                                            <span class="skill-pill cyan">Streamlit</span>
+                                            <span class="skill-pill cyan">Gemini API</span>
+                                            <span class="skill-pill cyan">ML Kit</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="skill-lane">
+                                <span class="skill-lane-label">Web &amp; Mobile</span>
+                                <div class="skill-marquee">
+                                    <div class="skill-track dir-right" style="--speed: 26s">
+                                        <div class="skill-row">
+                                            <span class="skill-pill indigo">Laravel</span>
+                                            <span class="skill-pill indigo">React</span>
+                                            <span class="skill-pill indigo">Tailwind CSS</span>
+                                            <span class="skill-pill indigo">Three.js</span>
+                                            <span class="skill-pill indigo">Flutter</span>
+                                            <span class="skill-pill indigo">Kotlin</span>
+                                            <span class="skill-pill indigo">Jetpack Compose</span>
+                                            <span class="skill-pill indigo">Java Swing</span>
+                                        </div>
+                                        <div class="skill-row" aria-hidden="true">
+                                            <span class="skill-pill indigo">Laravel</span>
+                                            <span class="skill-pill indigo">React</span>
+                                            <span class="skill-pill indigo">Tailwind CSS</span>
+                                            <span class="skill-pill indigo">Three.js</span>
+                                            <span class="skill-pill indigo">Flutter</span>
+                                            <span class="skill-pill indigo">Kotlin</span>
+                                            <span class="skill-pill indigo">Jetpack Compose</span>
+                                            <span class="skill-pill indigo">Java Swing</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="skill-lane">
+                                <span class="skill-lane-label">Security, Infra &amp; Soft Skills</span>
+                                <div class="skill-marquee">
+                                    <div class="skill-track dir-left" style="--speed: 28s">
+                                        <div class="skill-row">
+                                            <span class="skill-pill emerald">Linux &amp; Network Security</span>
+                                            <span class="skill-pill emerald">Docker</span>
+                                            <span class="skill-pill emerald">Bash</span>
+                                            <span class="skill-pill emerald">Nmap</span>
+                                            <span class="skill-pill emerald">Trivy</span>
+                                            <span class="skill-pill emerald">PostgreSQL</span>
+                                            <span class="skill-pill amber">Leadership</span>
+                                            <span class="skill-pill amber">Public Speaking</span>
+                                            <span class="skill-pill amber">Time Management</span>
+                                            <span class="skill-pill amber">Teamwork</span>
+                                        </div>
+                                        <div class="skill-row" aria-hidden="true">
+                                            <span class="skill-pill emerald">Linux &amp; Network Security</span>
+                                            <span class="skill-pill emerald">Docker</span>
+                                            <span class="skill-pill emerald">Bash</span>
+                                            <span class="skill-pill emerald">Nmap</span>
+                                            <span class="skill-pill emerald">Trivy</span>
+                                            <span class="skill-pill emerald">PostgreSQL</span>
+                                            <span class="skill-pill amber">Leadership</span>
+                                            <span class="skill-pill amber">Public Speaking</span>
+                                            <span class="skill-pill amber">Time Management</span>
+                                            <span class="skill-pill amber">Teamwork</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SELECTED WORK SECTION -->
+        <section id="work" class="section">
+            <div class="wrap">
+                <header class="section-head section-head-split reveal">
+                    <div>
+                        <span class="section-tag">02 // SELECTED WORK</span>
+                        <h2 class="section-title">Featured <span class="gradient-text">projects.</span></h2>
+                    </div>
+                    <p class="section-sub" id="projects-summary">12 projects spanning AI, web, mobile, and security.</p>
+                </header>
+
+                <div class="toolbar reveal">
+                    <div class="tabs-shell" id="project-filters" role="tablist" aria-label="Filter projects">
+                        <span class="tab-slider" aria-hidden="true"></span>
+                        <button type="button" class="tab active" role="tab" aria-selected="true" data-filter="all">All <span class="tab-count" data-count-filter="all"></span></button>
+                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="web">Web <span class="tab-count" data-count-filter="web"></span></button>
+                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="ai">AI &amp; Data <span class="tab-count" data-count-filter="ai"></span></button>
+                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="mobile">Mobile &amp; Desktop <span class="tab-count" data-count-filter="mobile"></span></button>
+                        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="security">Security &amp; OS <span class="tab-count" data-count-filter="security"></span></button>
+                    </div>
+
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <label class="visually-hidden" for="project-search">Search projects</label>
+                        <input type="search" id="project-search" placeholder="Search projects or stack…" autocomplete="off">
+                        <button type="button" class="search-clear" id="project-search-clear" aria-label="Clear project search" hidden>×</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+
+                <div class="empty-state" id="projects-empty" hidden>
+                    <p>No projects match your current filter or search.</p>
+                    <button type="button" class="btn btn-glass btn-sm" id="reset-project-filters">Reset filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATES SECTION -->
+        <section id="certificates" class="section">
+            <div class="wrap">
+                <header class="section-head section-head-split reveal">
+                    <div>
+                        <span class="section-tag">03 // CREDENTIALS</span>
+                        <h2 class="section-title">Certificates &amp; <span class="gradient-text">awards.</span></h2>
+                    </div>
+                    <div class="view-toggle" role="group" aria-label="Certificate layout view">
+                        <button type="button" class="view-btn active" data-cert-view="grid" aria-pressed="true" title="Grid view">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                            </svg>
+                            <span>Grid</span>
+                        </button>
+                        <button type="button" class="view-btn" data-cert-view="list" aria-pressed="false" title="List view">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                            <span>List</span>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="toolbar reveal">
+                    <div class="tabs-shell" id="cert-filters" role="tablist" aria-label="Filter certificates">
+                        <span class="tab-slider" aria-hidden="true"></span>
+                        <button type="button" class="tab active" role="tab" aria-selected="true" data-cert-filter="all">All <span class="tab-count" data-count-cert="all"></span></button>
+                        <button type="button" class="tab" role="tab" aria-selected="false" data-cert-filter="competition">Competitions <span class="tab-count" data-count-cert="competition"></span></button>
+                        <button type="button" class="tab" role="tab" aria-selected="false" data-cert-filter="competency">Courses &amp; Skills <span class="tab-count" data-count-cert="competency"></span></button>
+                        <button type="button" class="tab" role="tab" aria-selected="false" data-cert-filter="activity">Leadership &amp; Events <span class="tab-count" data-count-cert="activity"></span></button>
+                    </div>
+
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <label class="visually-hidden" for="cert-search">Search certificates</label>
+                        <input type="search" id="cert-search" placeholder="Search certificates or issuers…" autocomplete="off">
+                        <button type="button" class="search-clear" id="cert-search-clear" aria-label="Clear certificate search" hidden>×</button>
+                    </div>
+                </div>
+
+                <ol class="certs-collection view-grid" id="certs-grid" aria-live="polite"></ol>
+
+                <div class="empty-state" id="certs-empty" hidden>
+                    <p>No certificates match that query.</p>
+                    <button type="button" class="btn btn-glass btn-sm" id="reset-cert-filters">Show all</button>
+                </div>
+
+                <div class="more-wrap" id="certs-toggle-wrap">
+                    <button type="button" class="btn btn-glass magnetic" id="certs-toggle-btn" aria-expanded="false">
+                        <span id="certs-toggle-text">Show all certificates</span>
+                        <svg class="toggle-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOURNEY SECTION -->
+        <section id="journey" class="section">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <span class="section-tag">04 // JOURNEY</span>
+                    <h2 class="section-title">Education &amp; <span class="gradient-text">organizations.</span></h2>
+                </header>
+
+                <div class="journey-grid">
+                    <div class="journey-col reveal">
+                        <h3 class="journey-heading">
+                            <span class="journey-icon cyan" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                                </svg>
+                            </span>
+                            Education
+                        </h3>
+                        <ol class="timeline" data-timeline>
+                            <span class="timeline-beam" aria-hidden="true"></span>
+                            <li class="timeline-item active-node reveal">
+                                <span class="t-node" aria-hidden="true"></span>
+                                <div class="t-card spotlight-card">
+                                    <div class="t-card-top">
+                                        <span class="t-date">2024 – Present</span>
+                                        <span class="t-org-pill">University</span>
+                                    </div>
+                                    <h4>Universitas Pendidikan Ganesha</h4>
+                                    <p>S1 Information Systems (Sistem Informasi). Focusing on data analytics, artificial intelligence, cybersecurity, and web &amp; Android engineering.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="t-node" aria-hidden="true"></span>
+                                <div class="t-card spotlight-card">
+                                    <div class="t-card-top">
+                                        <span class="t-date">2021 – 2023</span>
+                                        <span class="t-org-pill">High School</span>
+                                    </div>
+                                    <h4>SMA Negeri 3 Singaraja</h4>
+                                    <p>Science major, building a strong analytical foundation in mathematics and computing.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="journey-col reveal">
+                        <h3 class="journey-heading">
+                            <span class="journey-icon indigo" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </span>
+                            Organizations &amp; Experience
+                        </h3>
+                        <ol class="timeline" data-timeline>
+                            <span class="timeline-beam" aria-hidden="true"></span>
+                            <li class="timeline-item active-node reveal">
+                                <span class="t-node" aria-hidden="true"></span>
+                                <div class="t-card spotlight-card">
+                                    <div class="t-card-top">
+                                        <span class="t-date">2026 – Present</span>
+                                        <span class="t-org-pill cyan">Study Club</span>
+                                    </div>
+                                    <h4>Cyber Security Division Member</h4>
+                                    <p>Active member of the Cyber Security Division at Study Club, exploring network security, vulnerability assessment, and hands-on defense labs.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item active-node reveal">
+                                <span class="t-node" aria-hidden="true"></span>
+                                <div class="t-card spotlight-card">
+                                    <div class="t-card-top">
+                                        <span class="t-date">2026 – 2027</span>
+                                        <span class="t-org-pill emerald">GenBI Undiksha</span>
+                                    </div>
+                                    <h4>Environmental Division Member</h4>
+                                    <p>Contributing to sustainability, environmental awareness initiatives, and community impact programs within Generasi Baru Indonesia (GenBI) Undiksha.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item active-node reveal">
+                                <span class="t-node" aria-hidden="true"></span>
+                                <div class="t-card spotlight-card">
+                                    <div class="t-card-top">
+                                        <span class="t-date">2026 – 2027</span>
+                                        <span class="t-org-pill indigo">UKM HIKM Undiksha</span>
+                                    </div>
+                                    <h4>American Contingent Member</h4>
+                                    <p>Representing the American Contingent in UKM Hubungan Internasional dan Kebudayaan Mancanegara (HIKM) Undiksha for cross-cultural student programs.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="t-node" aria-hidden="true"></span>
+                                <div class="t-card spotlight-card">
+                                    <div class="t-card-top">
+                                        <span class="t-date">2026</span>
+                                        <span class="t-org-pill indigo">UKM HIKM Undiksha</span>
+                                    </div>
+                                    <h4>Vice Chairperson — Halloween 2026 Event Committee</h4>
+                                    <p>Co-led planning, team coordination, and event execution for the annual Halloween 2026 flagship event at UKM HIKM Undiksha.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="t-node" aria-hidden="true"></span>
+                                <div class="t-card spotlight-card">
+                                    <div class="t-card-top">
+                                        <span class="t-date">2025</span>
+                                        <span class="t-org-pill cyan">Undiksha</span>
+                                    </div>
+                                    <h4>Class Coordinator (Korti) — Information Systems</h4>
+                                    <p>Coordinated academic schedules, lecturer communications, and cohort activities for Information Systems students at Undiksha.</p>
+                                </div>
+                            </li>
+                            <li class="timeline-item reveal">
+                                <span class="t-node" aria-hidden="true"></span>
+                                <div class="t-card spotlight-card">
+                                    <div class="t-card-top">
+                                        <span class="t-date">Jun – Aug 2024</span>
+                                        <span class="t-org-pill amber">Work Experience</span>
+                                    </div>
+                                    <h4>Store Employee</h4>
+                                    <p>Handled daily retail operations, customer service, inventory organization, and point-of-sale transactions.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section section-contact">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <span class="section-tag">05 // CONTACT</span>
+                    <h2 class="section-title">Let’s build something <span class="gradient-text">remarkable.</span></h2>
+                </header>
+
+                <div class="contact-layout">
+                    <div class="contact-hero-card spotlight-card reveal">
+                        <div class="contact-glow" aria-hidden="true"></div>
+                        <p class="contact-lead">Open to software collaborations, research projects, internships, and interesting engineering problems.</p>
+
+                        <div class="contact-primary-box">
+                            <a href="mailto:madeariawidura23@gmail.com" class="contact-mail">madeariawidura23@gmail.com</a>
+                            <div class="contact-direct-actions">
+                                <button type="button" class="btn btn-primary btn-sm magnetic copy-btn" data-copy="madeariawidura23@gmail.com">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                                    </svg>
+                                    <span>Copy Email</span>
+                                </button>
+                                <a href="tel:+6281939617915" class="btn btn-glass btn-sm magnetic">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                    <span>+62 819-3961-7915</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="social-grid">
+                            <a href="https://github.com/ariawiduraa" target="_blank" rel="noopener noreferrer" class="social-tile">
+                                <span class="social-name">GitHub</span>
+                                <span class="social-handle">@ariawiduraa</span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+                            <a href="https://linkedin.com/in/ariawidura" target="_blank" rel="noopener noreferrer" class="social-tile">
+                                <span class="social-name">LinkedIn</span>
+                                <span class="social-handle">in/ariawidura</span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+                            <a href="https://www.instagram.com/ariawidura_/" target="_blank" rel="noopener noreferrer" class="social-tile">
+                                <span class="social-name">Instagram</span>
+                                <span class="social-handle">@ariawidura_</span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+                            <a href="http://facebook.com/aria.widura.2025" target="_blank" rel="noopener noreferrer" class="social-tile">
+                                <span class="social-name">Facebook</span>
+                                <span class="social-handle">aria.widura</span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+                            <a href="https://linktr.ee/ariawidura" target="_blank" rel="noopener noreferrer" class="social-tile">
+                                <span class="social-name">Linktree</span>
+                                <span class="social-handle">/ariawidura</span>
+                                <span class="social-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <aside class="support-card spotlight-card reveal">
+                        <div class="card-kicker">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                            </svg>
+                            <span>Support My Work</span>
+                        </div>
+                        <p class="support-copy">Fuel late-night experiments, open-source builds, and coffee via QRIS or Trakteer.</p>
+                        <button type="button" class="qris-frame" id="open-qris-modal" aria-label="Enlarge QRIS payment code">
+                            <img src="qris.png" alt="QRIS payment code" width="184" height="184" decoding="async">
+                            <span class="qris-hint">Click to enlarge</span>
+                        </button>
+                        <a href="https://trakteer.id/ariawidura" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-full magnetic">
+                            <span>Support on Trakteer</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark sm" aria-hidden="true">MA</span>
+                <p>© 2026 Made Aria Widura · Crafted in Bali, Indonesia</p>
+            </div>
+            <div class="footer-links">
+                <a href="#work">Projects</a>
+                <a href="#certificates">Certificates</a>
+                <a href="cv.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+                <a href="#home">Top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Circular Scroll-to-Top Progress Button -->
+    <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top" hidden>
+        <svg class="scroll-ring" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="ring-track" cx="24" cy="24" r="20"></circle>
+            <circle class="ring-fill" id="scroll-ring-fill" cx="24" cy="24" r="20"></circle>
+        </svg>
+        <svg class="scroll-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+        <div class="modal-shell">
+            <div class="modal-head">
+                <div>
+                    <p class="modal-kicker" id="lightbox-category"></p>
+                    <h3 class="modal-title" id="lightbox-title"></h3>
+                    <p class="modal-meta" id="lightbox-meta"></p>
+                </div>
+                <div class="modal-actions">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="lightbox-external-btn" hidden>
+                        <span id="lightbox-external-label">Open original</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="lightbox-stage" id="lightbox-stage">
+                <button type="button" class="stage-nav prev" id="lightbox-prev" aria-label="Previous image">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <img src="" alt="" id="lightbox-img">
+                <button type="button" class="stage-nav next" id="lightbox-next" aria-label="Next image">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-foot">
+                <span class="mono-dim" id="lightbox-counter">1 / 1</span>
+                <div class="lightbox-dots" id="lightbox-dots"></div>
+                <span class="hint">← → browse · Esc close</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIVE PREVIEW MODAL -->
+    <div class="modal" id="live-modal" role="dialog" aria-modal="true" aria-labelledby="live-modal-title" hidden>
+        <div class="modal-shell modal-wide">
+            <div class="modal-head">
+                <div class="live-head-left">
+                    <div class="window-dots" aria-hidden="true">
+                        <span class="wd red"></span>
+                        <span class="wd yellow"></span>
+                        <span class="wd green"></span>
+                    </div>
+                    <div>
+                        <p class="modal-kicker">Interactive Live Preview</p>
+                        <h3 class="modal-title" id="live-modal-title"></h3>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="live-open-tab">Open full site ↗</a>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm" id="live-open-repo" hidden>Repository ↗</a>
+                    <button type="button" class="icon-btn" data-close-modal aria-label="Close live preview">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="live-wrap">
+                <div class="live-loader" id="live-loader">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <span>Loading live preview…</span>
+                </div>
+                <iframe src="about:blank" id="live-iframe" title="Live project preview" referrerpolicy="no-referrer"></iframe>
+            </div>
+            <div class="modal-foot">
+                <span class="mono-dim" id="live-url-bar"></span>
+                <span>Some hosts block iframe embedding — use “Open full site” if blank.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CV MODAL -->
+    <div class="modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
+        <div class="modal-shell">
+            <div class="modal-head">
+                <div>
+                    <p class="modal-kicker">Curriculum Vitae</p>
+                    <h3 class="modal-title" id="cv-modal-title">Made Aria Widura</h3>
+                </div>
+                <div class="modal-actions">
+                    <a href="cv.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">Open PDF ↗</a>
+                    <a href="cv.pdf" download="CV_Made_Aria_Widura.pdf" class="btn btn-primary btn-sm">Download ↓</a>
+                    <button type="button" class="icon-btn" data-close-modal aria-label="Close CV preview">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="cv-body">
+                <img src="cv.png" alt="Curriculum vitae of Made Aria Widura" decoding="async">
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toast-text"></span>
+    </div>
+
+    <script src="data.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+
+</html>
