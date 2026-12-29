@@ -1106,23 +1106,28 @@ html[data-theme="light"] .marquee-wrap {
 .marquee-track {
     display: flex;
     width: max-content;
-    animation: marqueeScroll 36s linear infinite;
-}
-
-.marquee-wrap:hover .marquee-track {
-    animation-play-state: paused;
+    will-change: transform;
+    backface-visibility: hidden;
+    animation: marqueeScroll 22s linear infinite;
 }
 
 .marquee-group {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 0.85rem;
     padding-right: 0.85rem;
 }
 
 @keyframes marqueeScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .marquee-wrap:hover .marquee-track {
+        animation-play-state: paused;
+    }
 }
 
 .tech-chip {
@@ -1411,23 +1416,27 @@ html[data-theme="light"] .code-window-bar {
     display: flex;
     width: max-content;
     will-change: transform;
+    backface-visibility: hidden;
 }
 
 .skill-track.dir-left {
-    animation: skillScrollLeft var(--speed, 24s) linear infinite;
+    animation: skillScrollLeft var(--speed, 22s) linear infinite;
 }
 
 .skill-track.dir-right {
-    animation: skillScrollRight var(--speed, 26s) linear infinite;
+    animation: skillScrollRight var(--speed, 24s) linear infinite;
 }
 
-.skill-marquee:hover .skill-track {
-    animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+    .skill-marquee:hover .skill-track {
+        animation-play-state: paused;
+    }
 }
 
 .skill-row {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: 0.55rem;
     padding-right: 0.55rem;
 }
@@ -3127,8 +3136,12 @@ html.js-ready .reveal.in {
         opacity: 1 !important;
         transform: none !important;
     }
-    .marquee-track,
-    .skill-track { animation: none !important; }
+    .marquee-track {
+        animation: marqueeScroll 32s linear infinite !important;
+    }
+    .skill-track {
+        animation: skillScrollLeft 32s linear infinite !important;
+    }
     #bg-canvas { display: none; }
     .cursor-ring, .cursor-dot { display: none !important; }
 }
